@@ -171,10 +171,93 @@ def _snapshot() -> Dict[str, Any]:
     }
 
 
+# ---------------------------------------------------------------------------
+# 双层代理演示：值班员 → 外层代理 → 内层代理 → 模拟源站，两层各设 TTL。
+# 独立的进程内全局状态，仅供手动演示；语义模型见 app/replay/tiered.py。
+# ---------------------------------------------------------------------------
+
+tiered_bp = Blueprint("tiered_demo", __name__, url_prefix="/demo/tiered")
+
+
+class _TieredState:
+    def __init__(self) -> None:
+        self.reset(outer_ttl=10, inner_ttl=30, initial_version="build-1")
+
+    def reset(
+        self,
+        outer_ttl: int = 10,
+        inner_ttl: int = 30,
+        initial_version: str = "build-1",
+    ) -> None:
+        from .replay import TieredCacheDemo
+
+        self.demo = TieredCacheDemo(
+            outer_ttl=outer_ttl,
+            inner_ttl=inner_ttl,
+            initial_version=initial_version,
+        )
+        self.outer_ttl = outer_ttl
+        self.inner_ttl = inner_ttl
+        self.initial_version = initial_version
+
+
+TIERED_STATE = _TieredState()
+
+
+@tiered_bp.get("/state")
+def tiered_state() -> Any:
+    return jsonify(ok=True, **TIERED_STATE.demo.snapshot())
+
+
+@tiered_bp.post("/reset")
+def tiered_reset() -> Any:
+    outer_ttl = _form_int(request.form.get("outer_ttl"), "外层 TTL", 10, 1, 86_400)
+    inner_ttl = _form_int(request.form.get("inner_ttl"), "内层 TTL", 30, 1, 86_400)
+    initial_version = (request.form.get("initial_version") or "build-1").strip() or "build-1"
+    TIERED_STATE.reset(
+        outer_ttl=outer_ttl,
+        inner_ttl=inner_ttl,
+        initial_version=initial_version,
+    )
+    return jsonify(ok=True, **TIERED_STATE.demo.snapshot())
+
+
+@tiered_bp.post("/deploy")
+def tiered_deploy() -> Any:
+    version = (request.form.get("version") or "").strip() or None
+    TIERED_STATE.demo.deploy(version)
+    return jsonify(ok=True, **TIERED_STATE.demo.snapshot())
+
+
+@tiered_bp.post("/advance")
+def tiered_advance() -> Any:
+    seconds = _form_int(request.form.get("seconds"), "推进秒数", 1, 1, 86_400)
+    TIERED_STATE.demo.advance(seconds)
+    return jsonify(ok=True, advanced=seconds, **TIERED_STATE.demo.snapshot())
+
+
+@tiered_bp.get("/query")
+def tiered_query() -> Any:
+    target = (request.args.get("target") or "outer").strip().lower()
+    if target in ("outer", "wai", "外", "外层"):
+        result = TIERED_STATE.demo.query_outer()
+    elif target in ("inner", "nei", "内", "内层"):
+        result = TIERED_STATE.demo.query_inner()
+    else:
+        raise ReplayError("target 只能是 outer（查外层）或 inner（直查内层）")
+    # result 内已含 snapshot，展开到顶层方便页面取用。
+    snapshot = result.pop("snapshot")
+    return jsonify(ok=True, result=result, **snapshot)
+
+
 def create_app() -> Flask:
     app = Flask(__name__)
     app.register_blueprint(bp)
     app.register_blueprint(demo_bp)
+    app.register_blueprint(tiered_bp)
+    # 让各演示蓝图抛出的 ReplayError 也统一返回 400 JSON（bp 级处理器
+    # 只对 main 蓝图的路由生效，因此在 app 级再注册一次）。
+    app.register_error_handler(ReplayError, handle_replay_error)
     return app
 
 

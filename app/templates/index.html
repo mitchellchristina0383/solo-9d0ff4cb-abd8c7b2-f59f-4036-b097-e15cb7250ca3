@@ -71,12 +71,83 @@
   .demo-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .hidden { display: none; }
   .toolbar { display: flex; gap: 8px; align-items: center; margin: 6px 0 2px; }
+
+  /* ---- 双层代理演示区 ---- */
+  #tiered-demo { grid-column: 1 / -1; }
+  .t-chain-head { display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin: 14px 0 10px; }
+  .t-clock-badge { background: #0f172a; color: #e2e8f0; border-radius: 999px;
+    padding: 5px 14px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 700; }
+  .t-chain { display: grid; grid-template-columns: 1fr 44px 1fr 44px 1fr; align-items: stretch; gap: 0; }
+  @media (max-width: 900px) {
+    .t-chain { grid-template-columns: 1fr; }
+    .t-arrow { transform: rotate(90deg); padding: 4px 0; }
+  }
+  .t-node { border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px;
+    background: #f8fafc; transition: box-shadow .2s, border-color .2s; }
+  .t-node h3 { margin: 0 0 6px; font-size: 14px; display: flex; justify-content: space-between;
+    align-items: center; gap: 6px; }
+  .t-node .t-ver { font-family: ui-monospace, Menlo, monospace; font-size: 16px; font-weight: 800; }
+  .t-node .t-ttl { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .t-remain { font-family: ui-monospace, Menlo, monospace; font-weight: 800; font-size: 13px; margin-top: 6px; }
+  .t-node.state-fresh { border-color: #86efac; background: #f0fdf4; }
+  .t-node.state-expired { border-color: #fca5a5; background: #fef2f2; }
+  .t-node.state-empty { border-style: dashed; }
+  .t-node.ring-hit { box-shadow: 0 0 0 4px rgba(22,163,74,.18); border-color: var(--green); }
+  .t-node.ring-upstream { box-shadow: 0 0 0 4px rgba(37,99,235,.15); border-color: var(--blue); }
+  .t-node.ring-origin { box-shadow: 0 0 0 4px rgba(217,119,6,.18); border-color: var(--amber); }
+  .t-ver.diff { color: var(--red); }
+  .t-remain.urgent { color: var(--amber); }
+  .t-remain.dead { color: var(--red); }
+  .t-arrow { display: flex; align-items: center; justify-content: center;
+    font-size: 22px; color: var(--muted); font-weight: 800; }
+  .t-badge { display: inline-block; border-radius: 999px; padding: 1px 9px;
+    font-size: 11px; font-weight: 800; white-space: nowrap; }
+  .tone-good { background: #dcfce7; color: #15803d; }
+  .tone-warn { background: #fef3c7; color: #b45309; }
+  .tone-bad  { background: #fee2e2; color: #b91c1c; }
+  .tone-info { background: #dbeafe; color: #1d4ed8; }
+  .tone-nm   { background: #ede9fe; color: #6d28d9; }
+  .tone-muted{ background: var(--chip); color: var(--muted); }
+  .t-status { display: inline-block; border-radius: 6px; padding: 2px 8px;
+    font-family: ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .t-status.st-200 { background: #dbeafe; color: #1d4ed8; }
+  .t-status.st-304 { background: #ede9fe; color: #6d28d9; }
+  .t-status.st-none { background: var(--chip); color: var(--muted); }
+  .t-cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr);
+    gap: 16px; margin-top: 16px; align-items: start; }
+  @media (max-width: 1000px) { .t-cols { grid-template-columns: 1fr; } }
+  .t-cols h3 { font-size: 13px; margin: 0 0 8px; }
+  .t-path-wrap { max-height: 460px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .t-path-table td:nth-child(1) { white-space: nowrap; font-weight: 700; }
+  .t-path-table .t-detail { color: #475569; font-size: 12.5px; min-width: 260px; }
+  .t-req { font-family: ui-monospace, Menlo, monospace; font-size: 12px; white-space: nowrap; }
+  .t-history-wrap { max-height: 460px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .t-hist-detail { font-size: 12px; color: #475569; }
+  .t-controls { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: #f8fafc; }
+  .t-controls label { margin-top: 8px; }
+  .t-inline-input { width: auto; flex: 0 1 220px; padding: 7px 9px; }
+  .t-sec-input { width: 84px; padding: 7px 9px; }
+  .t-query-btn { background: var(--blue); color: #fff; }
+  .t-scenario { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 14px; margin-top: 14px; font-size: 13px; }
+  .t-scenario ol { margin: 6px 0; padding-left: 22px; }
+  .t-scenario li { margin: 4px 0; }
+  .t-scenario code { background: var(--chip); border-radius: 5px; padding: 1px 6px;
+    font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  .t-summary-line { margin-top: 12px; font-weight: 700; font-size: 14px; }
+  .t-mini-chip { font-family: ui-monospace, Menlo, monospace; font-size: 11px;
+    border-radius: 5px; padding: 0 6px; font-weight: 700; white-space: nowrap; }
+  .t-mini-chip.m-ok { background: #dcfce7; color: #15803d; }
+  .t-mini-chip.m-stale { background: #fef3c7; color: #b45309; }
+  .t-mini-chip.m-bad { background: #fee2e2; color: #b91c1c; }
+  .t-mini-chip.m-empty { background: var(--chip); color: var(--muted); }
 </style>
 </head>
 <body>
 <header>
   <h1>缓存陈旧 · 故障步骤回放台</h1>
-  <p>贴入换版 / 查代理 / 推进时钟记录，从同一初态回放并自动缩短；末步固定为查询。内置本地源站与带有效期缓存代理。</p>
+  <p>贴入换版 / 查代理 / 推进时钟记录，从同一初态回放并自动缩短；末步固定为查询。下方另设<strong>双层代理演示区</strong>（值班员 → 外层 → 内层 → 源站），可看清旧构建号在哪一层命中、各跳 200/304 状态与两层剩余有效期。</p>
 </header>
 
 <main class="grid">
@@ -107,7 +178,7 @@
     </form>
 
     <details style="margin-top:18px;">
-      <summary>内置源站 / 缓存代理 手动演示</summary>
+      <summary>附：单层 CacheProxy 接口演示（原始 JSON，/demo/*）</summary>
       <div class="body">
         <p class="hint">演示接口与回放引擎共用同一套组件，但使用独立状态；点“重置演示”可回到初态。</p>
         <div class="row">
@@ -135,6 +206,102 @@
     <h2>回放与缩短结果</h2>
     <div id="result-empty" class="hint">提交记录后在此查看：原记录是否读到旧版、目标版本对、已复现的最短记录、回放预算与逐次尝试明细。</div>
     <div id="result" class="hidden"></div>
+  </section>
+
+  <section class="card" id="tiered-demo">
+    <h2>双层代理演示区：值班员 → 外层代理 → 内层代理 → 模拟源站</h2>
+    <p class="hint">
+      两层各设 TTL。代理有有效副本就就地应答；副本过期则携带<strong>本层构建号</strong>向上游核验：
+      构建号相同回 <code>304</code>，版本不同或没有副本回 <code>200</code> 完整应答。
+      内层收到源站答复后按自身 TTL 重新计时；即便源站回 304，只要外层持有的版本与内层不同，内层仍须给外层完整 200。
+      外层写入/续期时取 <code>min(外层 TTL, 内层答复剩余有效期)</code>。每次查询至多回源一次。
+    </p>
+
+    <div class="t-controls">
+      <div class="row">
+        <div>
+          <label for="t-outer-ttl">外层 TTL（秒，重置时生效）</label>
+          <input id="t-outer-ttl" type="number" value="10" min="1" max="86400">
+        </div>
+        <div>
+          <label for="t-inner-ttl">内层 TTL（秒，重置时生效）</label>
+          <input id="t-inner-ttl" type="number" value="30" min="1" max="86400">
+        </div>
+        <div>
+          <label for="t-reset-ver">初态构建号（重置时生效）</label>
+          <input id="t-reset-ver" value="build-1">
+        </div>
+      </div>
+      <div class="demo-row" style="align-items:center;">
+        <button type="button" class="ghost small" id="t-reset">重置双层演示</button>
+        <span style="flex:1 1 12px;"></span>
+        <input id="t-deploy-ver" class="t-inline-input" placeholder="换版构建号，留空自动 build-2">
+        <button type="button" class="ghost small" id="t-deploy">源站换版</button>
+        <span style="flex:1 1 12px;"></span>
+        <input id="t-advance-sec" class="t-sec-input" type="number" value="5" min="1" max="86400"
+               aria-label="推进秒数">
+        <button type="button" class="ghost small" id="t-advance">推进虚拟时钟</button>
+        <button type="button" class="ghost small t-quick" data-sec="1">+1s</button>
+        <button type="button" class="ghost small t-quick" data-sec="5">+5s</button>
+        <button type="button" class="ghost small t-quick" data-sec="10">+10s</button>
+        <button type="button" class="ghost small t-quick" data-sec="26">+26s</button>
+        <button type="button" class="ghost small t-quick" data-sec="30">+30s</button>
+        <button type="button" class="small t-query-btn" id="t-query-outer">查外层</button>
+        <button type="button" class="ghost small" id="t-query-inner">直查内层</button>
+      </div>
+      <div class="hint" id="t-error" style="color:var(--red);font-weight:600;margin-top:8px;"></div>
+    </div>
+
+    <div class="t-chain-head">
+      <span class="hint" style="margin:0;">当前各层状态（剩余有效期随“推进时钟”减少）：</span>
+      <span class="t-clock-badge" id="t-clock">虚拟时钟 t = 0s</span>
+    </div>
+    <div class="t-chain" id="t-chain"></div>
+
+    <div class="t-summary-line" id="t-summary">尚未查询：点“查外层”或“直查内层”开始。</div>
+
+    <div class="t-cols">
+      <div>
+        <h3>本次查询：途经各层命中情况与各跳应答状态</h3>
+        <div class="t-path-wrap">
+          <table class="t-path-table">
+            <thead>
+              <tr><th>环节</th><th>命中情况</th><th>请求 / 核验构建号</th><th>应答状态</th><th>说明</th></tr>
+            </thead>
+            <tbody id="t-path-body">
+              <tr><td colspan="5" class="hint" style="padding:14px;">暂无查询记录。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>本页操作 / 查询记录</h3>
+        <div class="t-history-wrap">
+          <table>
+            <thead><tr><th>t(s)</th><th>操作</th><th>结果摘要</th></tr></thead>
+            <tbody id="t-history-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-scenario">
+      <strong>两个必看情形的点法</strong>（参数已按默认 外层10s / 内层30s 设计）：
+      <ol>
+        <li><strong>内层快到期、外层寿命被内层剩余期钳短</strong>：
+          重置 → <code>直查内层</code> → 推进 <code>+26s</code>（内层剩 4s）→ <code>查外层</code>：
+          可见“内层有效命中→200”，外层写入有效期 <code>min(10,4)=4s</code>，两层都只剩 4s；
+          再 <code>+3s</code> 可看到只剩 1s 的紧急状态。</li>
+        <li><strong>两层版本不同；源站 304 但内层仍给外层完整 200</strong>：
+          重置 → <code>查外层</code> → 换版 <code>build-2</code> → <code>+30s</code> → <code>直查内层</code>
+          （内层变 build-2，外层仍 build-1，两层不同）→ 再 <code>+30s</code> → <code>查外层</code>：
+          内层→源站为 <code>304</code>，而外层→内层为 <code>200 完整</code>，且全程只回源一次。</li>
+        <li><strong>旧构建号直接命中外层 / 在内层被 304 续期</strong>：
+          重置 → <code>查外层</code> → 换版 <code>build-2</code> → 立即 <code>查外层</code>：外层有效命中 build-1，
+          两跳上游均“未发起”；再 <code>+10s</code> 后 <code>查外层</code>：外层过期、内层有效，外层→内层为 <code>304</code>，
+          旧构建号改在内层命中并给外层续期。</li>
+      </ol>
+    </div>
   </section>
 </main>
 
@@ -275,8 +442,260 @@ async function demoAction(kind) {
   const d = await resp.json();
   out.textContent = JSON.stringify(d, null, 2);
 }
+async function demoAction(kind) {
+  const out = document.getElementById("demo-output");
+  const form = new FormData();
+  if (kind === "reset") {
+    form.set("ttl", document.getElementById("demo-ttl").value);
+    form.set("initial_version", document.getElementById("demo-ver").value);
+  }
+  if (kind === "advance") form.set("seconds", "30");
+  const resp = await fetch(`/demo/${kind}`, { method: "POST", body: form });
+  const d = await resp.json();
+  out.textContent = JSON.stringify(d, null, 2);
+}
 document.querySelectorAll("[data-demo]").forEach(b =>
   b.addEventListener("click", () => demoAction(b.dataset.demo)));
+</script>
+
+<script>
+/* 双层代理演示区：状态卡片 + 本次查询路径表 + 操作历史。 */
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const errorEl = $("t-error");
+  const pathBody = $("t-path-body");
+  const historyBody = $("t-history-body");
+
+  let lastResult = null;
+
+  function tEsc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, c =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function showError(e) {
+    errorEl.textContent = "操作失败：" + (e && e.message ? e.message : e);
+  }
+  function clearError() { errorEl.textContent = ""; }
+
+  function formData(obj) {
+    const f = new FormData();
+    Object.entries(obj || {}).forEach(([k, v]) => {
+      if (v !== null && v !== undefined && v !== "") f.set(k, v);
+    });
+    return f;
+  }
+
+  async function send(method, url, body) {
+    const opt = { method };
+    if (body) opt.body = body;
+    const resp = await fetch(url, opt);
+    let data = null;
+    try { data = await resp.json(); } catch (e) { /* 非 JSON 错误页 */ }
+    if (!resp.ok || (data && data.ok === false)) {
+      throw new Error((data && data.error) || ("HTTP " + resp.status));
+    }
+    return data;
+  }
+
+  function miniChip(name, s) {
+    if (!s || s.state === "empty") {
+      return `<span class="t-mini-chip m-empty">${name}:无副本</span>`;
+    }
+    if (s.state === "fresh") {
+      return `<span class="t-mini-chip m-ok">${name}:${tEsc(s.version)} 剩${s.remaining}s</span>`;
+    }
+    return `<span class="t-mini-chip m-bad">${name}:${tEsc(s.version)} 过期</span>`;
+  }
+
+  function addHistory(label, d, extraHtml) {
+    const tr = document.createElement("tr");
+    const originChip = `<span class="t-mini-chip m-empty">源:${tEsc(d.origin.version)}</span>`;
+    tr.innerHTML =
+      `<td class="mono">${d.clock}</td>` +
+      `<td style="white-space:nowrap;">${tEsc(label)}</td>` +
+      `<td class="t-hist-detail">${miniChip("外", d.outer)} ${miniChip("内", d.inner)} ${originChip}` +
+      (extraHtml ? `<div style="margin-top:3px;">${extraHtml}</div>` : "") + `</td>`;
+    historyBody.prepend(tr);
+    while (historyBody.rows.length > 30) historyBody.deleteRow(-1);
+  }
+
+  function renderChain(d) {
+    $("t-clock").textContent = `虚拟时钟 t = ${d.clock}s · 累计回源 ${d.origin_calls_total} 次`;
+    const originV = d.origin.version;
+    const r = lastResult;
+
+    let outerHl = "", innerHl = "", originHl = "";
+    if (r) {
+      if (r.target === "outer") {
+        outerHl = r.outer_action === "fresh_hit" ? "ring-hit" : "ring-upstream";
+        if (r.inner_reached) innerHl = r.inner_before === "fresh" ? "ring-hit" : "ring-upstream";
+      } else if (r.target === "inner") {
+        innerHl = r.inner_before === "fresh" ? "ring-hit" : "ring-upstream";
+      }
+      if (r.origin_status === 200 || r.origin_status === 304) originHl = "ring-origin";
+    }
+
+    function node(key, title, ttlLine, s, hl) {
+      const stateBadge = {
+        fresh: `<span class="t-badge tone-good">有效</span>`,
+        expired: `<span class="t-badge tone-bad">已过期</span>`,
+        empty: `<span class="t-badge tone-muted">无副本</span>`,
+      }[s.state];
+      const ver = s.version === null ? "—" : tEsc(s.version);
+      const diff = s.version !== null && s.version !== originV;
+      let remain;
+      if (s.state === "empty") {
+        remain = `<div class="t-remain" style="color:var(--muted)">尚无副本，查询后写入</div>`;
+      } else if (s.state === "expired") {
+        remain = `<div class="t-remain dead">已过期（剩余 0s）· t=${s.expires_at} 到期</div>`;
+      } else {
+        const cls = s.remaining <= 5 ? " t-remain urgent" : "t-remain";
+        const warn = s.remaining <= 5 ? " · 快到期" : "";
+        remain = `<div class="${cls}">剩余 ${s.remaining}s${warn} · t=${s.expires_at} 到期</div>`;
+      }
+      return `<div class="t-node state-${s.state} ${hl}" id="t-node-${key}">
+        <h3><span>${title}</span>${stateBadge}</h3>
+        <div class="t-ver ${diff ? "diff" : ""}">${ver}${diff ? ' <span title="与源站构建号不同">⚠</span>' : ""}</div>
+        <div class="t-ttl">${ttlLine}</div>
+        ${remain}
+      </div>`;
+    }
+
+    const chain =
+      node("outer", "外层代理",
+        `自身 TTL ${d.outer.configured_ttl}s ｜ 副本实际 TTL ${d.outer.effective_ttl === null ? "—" : d.outer.effective_ttl + "s"}`,
+        d.outer, outerHl) +
+      `<div class="t-arrow">→</div>` +
+      node("inner", "内层代理",
+        `自身 TTL ${d.inner.configured_ttl}s ｜ 副本实际 TTL ${d.inner.effective_ttl === null ? "—" : d.inner.effective_ttl + "s"}`,
+        d.inner, innerHl) +
+      `<div class="t-arrow">→</div>` +
+      `<div class="t-node ${originHl}" id="t-node-origin">
+        <h3><span>模拟源站</span><span class="t-badge tone-info">权威</span></h3>
+        <div class="t-ver">${tEsc(originV)}</div>
+        <div class="t-ttl">不缓存 ｜ 换版立即生效</div>
+        <div class="t-remain" style="color:var(--muted)">被内层累计回源 ${d.origin_calls_total} 次</div>
+      </div>`;
+    $("t-chain").innerHTML = chain;
+  }
+
+  function renderPath(r) {
+    pathBody.innerHTML = r.rows.map((row, idx) => {
+      const hit = row.hit_text
+        ? `<span class="t-badge tone-${row.hit_tone}">${tEsc(row.hit_text)}</span>` : "—";
+      const status = row.status
+        ? `<span class="t-status st-${row.status}">${tEsc(row.status_text)}</span>`
+        : `<span class="t-status st-none">${tEsc(row.status_text)}</span>`;
+      return `<tr>
+        <td>${idx + 1}. ${tEsc(row.title)}</td>
+        <td>${hit}</td>
+        <td class="t-req">${tEsc(row.request_text)}</td>
+        <td>${status}</td>
+        <td class="t-detail">${tEsc(row.detail)}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  function queryExtra(r) {
+    const parts = [];
+    if (r.target === "outer") {
+      parts.push({
+        fresh_hit: "旧/新版本直接命中外层",
+        renew_304: "外层凭内层 304 续期",
+        write_200: "外层写入内层返回的完整版",
+      }[r.outer_action] || r.outer_action);
+      if (r.inner_answer_status) parts.push(`外→内 ${r.inner_answer_status}`);
+    } else {
+      parts.push(r.inner_action === "fresh_hit" ? "内层有效命中" : `内层回源（${r.inner_action}）`);
+    }
+    if (r.origin_status) parts.push(`内→源 ${r.origin_status}`);
+    parts.push(`本次回源 ${r.origin_calls} 次`);
+    return tEsc(parts.join("；"));
+  }
+
+  function renderQuery(d) {
+    const r = d.result;
+    lastResult = r;
+    renderChain(d);
+    renderPath(r);
+    const targetLabel = r.target === "outer" ? "查外层" : "直查内层";
+    $("t-summary").innerHTML =
+      `本次「${targetLabel}」最终返回构建号 ` +
+      `<span class="mono ${d.origin.version !== r.answer_version ? "stale" : "ok-ver"}">${tEsc(r.answer_version)}</span>` +
+      ` ｜ 回源 <strong>${r.origin_calls}</strong> 次（规则上限 1 次）` +
+      (d.origin.version !== r.answer_version ? ` ｜ <span class="stale">值班员仍读到旧构建号（源站为 ${tEsc(d.origin.version)}）</span>` : "");
+    addHistory(targetLabel, d, queryExtra(r));
+  }
+
+  function resetPathPlaceholder(msg) {
+    pathBody.innerHTML = `<tr><td colspan="5" class="hint" style="padding:14px;">${tEsc(msg)}</td></tr>`;
+  }
+
+  async function doReset() {
+    clearError();
+    try {
+      const d = await send("POST", "/demo/tiered/reset", formData({
+        outer_ttl: $("t-outer-ttl").value,
+        inner_ttl: $("t-inner-ttl").value,
+        initial_version: $("t-reset-ver").value,
+      }));
+      lastResult = null;
+      renderChain(d);
+      $("t-summary").textContent = "已重置：两层均无副本，时钟归零。";
+      resetPathPlaceholder("重置后尚未查询：点“查外层”或“直查内层”开始。");
+      addHistory("重置", d, `外层 TTL=${$("t-outer-ttl").value}s，内层 TTL=${$("t-inner-ttl").value}s`);
+    } catch (e) { showError(e); }
+  }
+
+  async function doDeploy() {
+    clearError();
+    try {
+      const v = $("t-deploy-ver").value;
+      const d = await send("POST", "/demo/tiered/deploy", formData({ version: v }));
+      lastResult = null;
+      renderChain(d);
+      $("t-summary").innerHTML = `源站已换版为 <span class="mono">${tEsc(d.origin.version)}</span>；两层缓存未动。`;
+      addHistory("换版", d, `源站当前 <span class="mono">${tEsc(d.origin.version)}</span>，两层缓存保持原样`);
+    } catch (e) { showError(e); }
+  }
+
+  async function doAdvance(seconds) {
+    clearError();
+    try {
+      const sec = parseInt(seconds, 10);
+      if (!Number.isInteger(sec) || sec <= 0) throw new Error("推进秒数必须是正整数");
+      const d = await send("POST", "/demo/tiered/advance", formData({ seconds: sec }));
+      lastResult = null;
+      renderChain(d);
+      $("t-summary").textContent = `虚拟时钟推进 ${sec}s，当前 t=${d.clock}s；各层剩余有效期已相应减少。`;
+      addHistory(`+${sec}s`, d, "推进虚拟时钟");
+    } catch (e) { showError(e); }
+  }
+
+  async function doQuery(target) {
+    clearError();
+    try {
+      const d = await send("GET", `/demo/tiered/query?target=${encodeURIComponent(target)}`);
+      renderQuery(d);
+    } catch (e) { showError(e); }
+  }
+
+  $("t-reset").addEventListener("click", doReset);
+  $("t-deploy").addEventListener("click", doDeploy);
+  $("t-advance").addEventListener("click", () => doAdvance($("t-advance-sec").value));
+  document.querySelectorAll(".t-quick").forEach((b) =>
+    b.addEventListener("click", () => doAdvance(b.dataset.sec)));
+  $("t-query-outer").addEventListener("click", () => doQuery("outer"));
+  $("t-query-inner").addEventListener("click", () => doQuery("inner"));
+
+  // 首次加载拉一次状态，避免与服务端全局演示状态不一致。
+  send("GET", "/demo/tiered/state").then((d) => {
+    renderChain(d);
+    addHistory("载入", d, "读取服务端当前演示状态");
+  }).catch(showError);
+})();
 </script>
 </body>
 </html>

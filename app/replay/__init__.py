@@ -11,6 +11,7 @@ from .engine import (
     parse_record,
     replay_record,
 )
+from .tiered import TieredCacheDemo
 from .minimize import minimize_record
 from .errors import ReplayError
 
@@ -18,6 +19,7 @@ __all__ = [
     "CacheProxy",
     "Origin",
     "VirtualClock",
+    "TieredCacheDemo",
     "ReplayError",
     "parse_record",
     "replay_record",
